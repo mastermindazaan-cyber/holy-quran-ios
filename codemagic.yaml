@@ -9,7 +9,7 @@ workflows:
     scripts:
       - name: Build unsigned app
         script: |
-          xcodebuild -project HolyQuran.xcodeproj -scheme HolyQuran -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -project HolyQuran.xcodeproj -scheme HolyQuran -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build SDKROOT=iphoneos SUPPORTED_PLATFORMS='iphoneos iphonesimulator' TARGETED_DEVICE_FAMILY='1,2' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
       - name: Package unsigned IPA
         script: |
           APP_PATH=$(find build/Build/Products -maxdepth 2 -name '*.app' -type d | head -n 1)
